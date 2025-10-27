@@ -1,5 +1,4 @@
 import { setClickPan, setClickGain } from '../click';
-import { initMidiEvents } from '../midi';
 import { setTrackGain, tracksStereoPannerNode } from '../tracks';
 import { set, get } from '../database';
 
@@ -7,7 +6,6 @@ const store = {
   state: {
     trackPanning: 0,
     clickPanning: 0,
-    midiDeviceName: null,
     clickGainValue: 1,
     trackGainValue: 1,
     /**
@@ -26,9 +24,6 @@ const store = {
     },
     setClickPanning(state, value) {
       state.clickPanning = value;
-    },
-    setMidiDeviceName(state, value) {
-      state.midiDeviceName = value;
     },
     setControlEdit(state, { key, value }) {
       state.controlEditMap[key] = value;
@@ -56,11 +51,6 @@ const store = {
       setClickPan(value);
       saveSettings();
     },
-    setMidiDeviceName({ commit, rootState, dispatch }, value) {
-      commit('setMidiDeviceName', value);
-      initMidiEvents(value, { rootState, dispatch });
-      saveSettings();
-    },
     setControlEdit({ commit, rootState }, { type, value }) {
       commit('setControlEdit', {
         key: rootState.controlEditSelected,
@@ -86,9 +76,6 @@ const store = {
     async initSettings({ state, dispatch, rootState }) {
       const settings = await get('settings');
       Object.assign(state, settings);
-      if (state.midiDeviceName) {
-        initMidiEvents(state.midiDeviceName, { rootState, dispatch });
-      }
     }
   }
 };
