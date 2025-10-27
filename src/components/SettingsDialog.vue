@@ -31,29 +31,6 @@
             max="2"
             step="0.01"
           />
-
-          <VSelect
-            :items="midiDevices"
-            label="MIDI Control Device"
-            v-model="midiDevice"
-          />
-
-          <VLabel>Edit MIDI and key mapping</VLabel>
-          <VRow class="mt-2 ml-1">
-            <VBtn
-              class="mr-4"
-              small
-              outlined
-              @click="$store.dispatch('toggleControlEditMode')"
-              >MIDI</VBtn
-            >
-            <VBtn
-              small
-              outlined
-              @click="$store.dispatch('toggleControlEditMode')"
-              >Key</VBtn
-            >
-          </VRow>
         </VForm>
       </VCardText>
       <VCardActions>
@@ -65,8 +42,6 @@
 </template>
 
 <script>
-import { inputs } from '../midi';
-
 export default {
   data() {
     return {
@@ -74,8 +49,7 @@ export default {
         { text: '1/2 (Stereo)', value: 0 },
         { text: '1 (Mono)', value: -1 },
         { text: '2 (Mono)', value: 1 }
-      ],
-      midiDevices: inputs().map(input => input.name)
+      ]
     };
   },
   computed: {
@@ -117,14 +91,6 @@ export default {
       },
       set(value) {
         this.$store.dispatch('setMasterTrackGainValue', value);
-      }
-    },
-    midiDevice: {
-      get() {
-        return this.$store.state.settings.midiDeviceName;
-      },
-      set(value) {
-        this.$store.dispatch('setMidiDeviceName', value);
       }
     }
   }

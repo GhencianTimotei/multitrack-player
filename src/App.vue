@@ -20,7 +20,6 @@
 import Controls from '@/components/Controls';
 
 import { initClick } from './click';
-import { initMidi } from './midi';
 import { initKeyEvents } from './key';
 
 export default {
@@ -28,7 +27,7 @@ export default {
     Controls
   },
   async mounted() {
-    await Promise.all([initMidi(), initClick()]);
+    await Promise.all([initClick()]);
     await this.$store.dispatch('initSettings');
     initKeyEvents(this.$store);
 
